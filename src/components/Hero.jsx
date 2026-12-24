@@ -7,6 +7,8 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Github,
+  Hammer,
   Layers,
   MapPin,
   Terminal,
@@ -60,6 +62,24 @@ export default function Hero() {
           </h1>
 
           <p className="hero-lead">{PROFILE.summary}</p>
+
+          <p
+            className="hero-building"
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '0.5rem',
+              fontSize: '0.92rem',
+              color: 'var(--text-secondary)',
+              marginBlockEnd: '1.1rem',
+            }}
+          >
+            <Hammer size={16} style={{ color: 'var(--accent)', flexShrink: 0, marginBlockStart: '3px' }} aria-hidden="true" />
+            <span>
+              <strong style={{ color: 'var(--text-primary)' }}>Currently building:</strong>{' '}
+              {PROFILE.currentlyBuilding}
+            </span>
+          </p>
 
           <ul className="hero-checklist">
             {PROFILE.coreStrengths.map((point) => (
@@ -121,6 +141,15 @@ export default function Hero() {
             >
               <span>LinkedIn</span>
               <ExternalLink size={14} aria-hidden="true" />
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-meta-item"
+            >
+              <Github size={14} aria-hidden="true" />
+              <span>GitHub</span>
             </a>
           </div>
         </motion.div>

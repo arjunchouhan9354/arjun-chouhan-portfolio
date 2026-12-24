@@ -5,9 +5,9 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
+  Github,
   Mail,
   MapPin,
-  Phone,
   Send,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
@@ -136,7 +136,7 @@ export default function ContactSection() {
             <h2 className="section-title">Open to Full Stack &amp; MERN Roles</h2>
           </div>
           <p className="section-desc">
-            Currently serving notice period and available as an immediate joiner for Full Stack, MERN Stack, React/Next.js Frontend, or Node.js Backend engineering roles.
+            {PROFILE.availabilityNote}
           </p>
         </div>
 
@@ -171,32 +171,6 @@ export default function ContactSection() {
             <div className="contact-item">
               <div className="contact-item-left">
                 <div className="contact-icon-box" aria-hidden="true">
-                  <Phone size={19} />
-                </div>
-                <div>
-                  <p className="contact-label">Phone</p>
-                  <a href={PROFILE.phoneHref} className="contact-value">
-                    {PROFILE.phone}
-                  </a>
-                </div>
-              </div>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                aria-label="Copy phone number"
-                onClick={() => handleCopyValue('phone', PROFILE.phone)}
-              >
-                {copiedKey === 'phone' ? (
-                  <Check size={16} aria-hidden="true" />
-                ) : (
-                  <Copy size={16} aria-hidden="true" />
-                )}
-              </button>
-            </div>
-
-            <div className="contact-item">
-              <div className="contact-item-left">
-                <div className="contact-icon-box" aria-hidden="true">
                   <ExternalLink size={19} />
                 </div>
                 <div>
@@ -216,10 +190,29 @@ export default function ContactSection() {
             <div className="contact-item">
               <div className="contact-item-left">
                 <div className="contact-icon-box" aria-hidden="true">
+                  <Github size={19} />
+                </div>
+                <div>
+                  <p className="contact-label">GitHub</p>
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-value"
+                  >
+                    {PROFILE.githubDisplay}
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="contact-item">
+              <div className="contact-item-left">
+                <div className="contact-icon-box" aria-hidden="true">
                   <MapPin size={19} />
                 </div>
                 <div>
-                  <p className="contact-label">Location &amp; Notice</p>
+                  <p className="contact-label">Location &amp; Availability</p>
                   <p className="contact-value">
                     {PROFILE.location} · {PROFILE.availability}
                   </p>

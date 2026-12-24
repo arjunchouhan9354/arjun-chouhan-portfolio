@@ -8,12 +8,13 @@ Single-page developer portfolio for **Arjun Chouhan** (Full Stack / MERN Stack D
 
 ## Highlights & Features
 
-- **Interactive Production Architecture Switcher:** Tabbed walkthrough in the hero section covering real production pipelines built at Kifwat India (*AI Novel-to-Comic Engine*, *NB Live WebRTC & PK Battles*, and *1KI Geospatial Search*).
-- **Filterable Project Showcase + Native `<dialog>` Deep Dives:** Category filtering across 7 MERN/Next.js systems (*Novelbeat*, *NB Live*, *NB Ink*, *1KI Real Estate*, *FluxGrid*, *Job Referral Portal*, *1Swis*) with accessible top-layer modal breakdowns and an expandable panel for 5 enterprise PHP/Laravel/CodeIgniter platforms.
+- **Interactive Production Architecture Switcher:** Tabbed walkthrough in the hero section covering real production pipelines built at Kifwat India (*AI Novel-to-Comic Engine*, *NB Live WebRTC & PK Battles*, and *KI Real Estate Geospatial Search*).
+- **Filterable Project Showcase + Native `<dialog>` Deep Dives:** Category filtering across 7 production systems (*Novelbeat*, *NB Live*, *NB Ink*, *KI Real Estate*, *FluxGrid*, *Job Referral Portal*, *1Swis*) and 5 open-source GitHub projects (*rove-commerce-ops*, *warehouse-picking-service*, *chat-backend*, *morning-ops-dashboard*, *content-analysis*). Each modal shows the summary, my role, features, challenges solved and the full stack, with live-demo and GitHub links. An expandable panel lists 5 enterprise PHP/Laravel/CodeIgniter platforms.
 - **Searchable Technical Matrix:** Real-time client-side skill highlighter across 7 engineering domains (Frontend, Backend & Real-Time, AI & Media Pipelines, Databases & Caching, Cloud & DevOps, Testing & Security, Integrations & Auth).
 - **System-Aware Light & Dark Theme:** Uses `<meta name="color-scheme" content="light dark">`, CSS `light-dark()` tokens, an inline FOUC-prevention script, and a two-state header toggle backed by `localStorage`.
 - **Accessible Motion & Forms:** Respects `prefers-reduced-motion` (`MotionConfig reducedMotion="user"`), uses native landmarks/skip links/focus-visible indicators, and includes an accessible contact form with blur/submit validation and `mailto:` + clipboard fallback.
-- **Direct Resume Download:** Serves [`Arjun_Chouhan_MERN_Developer.pdf`](public/Arjun_Chouhan_MERN_Developer.pdf) directly from `public/`.
+- **Auto-Updating Work Status:** [`src/data/status.js`](src/data/status.js) switches the site on **1 Jan 2027, 00:00 IST** (visitor's clock): the status pill and contact text change from "Serving Notice Period – Immediate Joiner" to "Immediate Joiner – Available Now", Kifwat's dates change from "Jun 2023 – Present" to "Jun 2023 – Dec 2026", and the resume download switches PDFs. No redeploy needed.
+- **Direct Resume Download:** Serves the v4 resume from `public/`: [`Arjun_Chouhan_MERN_Developer.pdf`](public/Arjun_Chouhan_MERN_Developer.pdf) until 31 Dec 2026, then [`Arjun_Chouhan_MERN_Developer-Jan.pdf`](public/Arjun_Chouhan_MERN_Developer-Jan.pdf).
 
 ---
 
@@ -32,13 +33,15 @@ Single-page developer portfolio for **Arjun Chouhan** (Full Stack / MERN Stack D
 ├── index.html                  # Document head, FOUC color-scheme script, Google Fonts
 ├── vercel.json                 # Vite build & SPA rewrite configuration
 ├── public/
-│   ├── Arjun_Chouhan_MERN_Developer.pdf
+│   ├── Arjun_Chouhan_MERN_Developer.pdf      # v4 resume (until 31 Dec 2026)
+│   ├── Arjun_Chouhan_MERN_Developer-Jan.pdf  # v4 resume (from 1 Jan 2027)
 │   └── favicon.svg
 └── src/
     ├── App.jsx                 # Section IntersectionObserver & MotionConfig wrapper
     ├── main.jsx                # Entry point
     ├── data/
-    │   └── portfolioData.js    # Resume-backed profile, blueprints, projects, experience & skills
+    │   ├── portfolioData.js    # Resume-backed profile, blueprints, projects, open-source, experience & skills
+    │   └── status.js           # Date-based work status (switches on 1 Jan 2027 IST)
     ├── styles/
     │   ├── tokens.css          # Adaptive light/dark design tokens
     │   └── global.css          # Layered reset, layout, components & native dialog styles
@@ -46,7 +49,7 @@ Single-page developer portfolio for **Arjun Chouhan** (Full Stack / MERN Stack D
         ├── Header.jsx          # Sticky nav, scroll progress bar, theme toggle & mobile drawer
         ├── Hero.jsx            # Intro, CTAs & tabbed architecture blueprint showcase
         ├── ProofStrip.jsx      # 4-card production engineering summary
-        ├── ProjectsSection.jsx # Filterable MERN grid & expandable PHP/Laravel section
+        ├── ProjectsSection.jsx # Filterable project grid (work + open source) & expandable PHP/Laravel section
         ├── ProjectDialog.jsx   # Native <dialog> case-study modal
         ├── ExperienceSection.jsx # Career timeline, education & certifications
         ├── SkillsSection.jsx   # Live-searchable technical skill matrix
@@ -78,4 +81,5 @@ The production bundle is output to `dist/` and automatically deployed on Vercel 
 
 - **Email:** [arjunchouhan9354@gmail.com](mailto:arjunchouhan9354@gmail.com)
 - **LinkedIn:** [linkedin.com/in/er-arjun-chouhan](https://www.linkedin.com/in/er-arjun-chouhan)
+- **GitHub:** [github.com/arjunchouhan9354](https://github.com/arjunchouhan9354)
 - **Location:** Indore, India

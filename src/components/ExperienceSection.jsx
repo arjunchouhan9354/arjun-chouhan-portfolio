@@ -19,7 +19,7 @@ export default function ExperienceSection() {
         <ol className="timeline">
           {EXPERIENCE.map((job, idx) => (
             <motion.li
-              key={job.company}
+              key={`${job.company}-${job.period}`}
               className="timeline-item"
               initial={{ opacity: 0, x: -14 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -77,7 +77,7 @@ export default function ExperienceSection() {
             </p>
             <h3 style={{ fontSize: '1.15rem', marginBlockEnd: '0.25rem' }}>{EDUCATION.degree}</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-              {EDUCATION.university} · Graduated {EDUCATION.year}
+              {EDUCATION.university} · {EDUCATION.year}
             </p>
             <p className="mono" style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginBlockStart: '0.45rem' }}>
               Languages: {EDUCATION.languages.join(' · ')}

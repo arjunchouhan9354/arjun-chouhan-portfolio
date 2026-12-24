@@ -11,6 +11,9 @@ export default function Footer() {
           <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
+          <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
           <a href={PROFILE.emailHref}>{PROFILE.email}</a>
           <a href="#about">Back to top ↑</a>
         </div>

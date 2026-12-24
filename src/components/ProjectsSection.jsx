@@ -1,11 +1,17 @@
 import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, ChevronUp, Code2, Layers } from 'lucide-react';
-import { ENTERPRISE_PHP_PROJECTS, KEY_PROJECTS } from '../data/portfolioData';
+import { ArrowUpRight, ChevronDown, ChevronUp, Code2, Github, Layers } from 'lucide-react';
+import {
+  ENTERPRISE_PHP_PROJECTS,
+  KEY_PROJECTS,
+  OPEN_SOURCE_PROJECTS,
+} from '../data/portfolioData';
 import ProjectDialog from './ProjectDialog';
 
+const ALL_PROJECTS = [...KEY_PROJECTS, ...OPEN_SOURCE_PROJECTS];
+
 const FILTERS = [
-  { id: 'all', label: 'All MERN & Next.js', count: KEY_PROJECTS.length },
+  { id: 'all', label: 'All Projects', count: ALL_PROJECTS.length },
   {
     id: 'mern-ai',
     label: 'MERN, Next.js & GenAI',
@@ -15,6 +21,11 @@ const FILTERS = [
     id: 'realtime-search',
     label: 'Real-Time, WebRTC & Search',
     count: KEY_PROJECTS.filter((p) => p.category === 'realtime-search').length,
+  },
+  {
+    id: 'open-source',
+    label: 'Open Source (GitHub)',
+    count: OPEN_SOURCE_PROJECTS.length,
   },
 ];
 
@@ -26,8 +37,8 @@ export default function ProjectsSection() {
 
   const filteredProjects =
     activeFilter === 'all'
-      ? KEY_PROJECTS
-      : KEY_PROJECTS.filter((project) => project.category === activeFilter);
+      ? ALL_PROJECTS
+      : ALL_PROJECTS.filter((project) => project.category === activeFilter);
 
   return (
     <section id="projects" className="section">
@@ -38,7 +49,7 @@ export default function ProjectsSection() {
             <h2 className="section-title">Production Systems &amp; Platforms</h2>
           </div>
           <p className="section-desc">
-            7 flagship MERN, Next.js SSR, GenAI, and WebRTC systems plus 5 enterprise PHP/Laravel platforms shipped across media, live streaming, real estate, FinTech, and SaaS.
+            {KEY_PROJECTS.length} production MERN, Next.js, GenAI and WebRTC systems, {OPEN_SOURCE_PROJECTS.length} open-source projects on GitHub, and {ENTERPRISE_PHP_PROJECTS.length} enterprise PHP/Laravel platforms across media, live streaming, real estate, commerce, FinTech and SaaS.
           </p>
         </div>
 
@@ -83,17 +94,30 @@ export default function ProjectsSection() {
                       <span className="project-category">{project.categoryLabel}</span>
                       <h3 className="project-title">{project.title}</h3>
                     </div>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-ghost btn-icon"
-                        aria-label={`Open live site for ${project.title} (${project.domain})`}
-                      >
-                        <ArrowUpRight size={18} aria-hidden="true" />
-                      </a>
-                    )}
+                    <div style={{ display: 'flex', gap: '0.25rem' }}>
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-ghost btn-icon"
+                          aria-label={`Open GitHub repository for ${project.title}`}
+                        >
+                          <Github size={18} aria-hidden="true" />
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-ghost btn-icon"
+                          aria-label={`Open live site for ${project.title} (${project.domain})`}
+                        >
+                          <ArrowUpRight size={18} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
 
                   <p className="project-tagline">{project.tagline}</p>
@@ -129,8 +153,25 @@ export default function ProjectsSection() {
                     onClick={() => setSelectedProject(project)}
                   >
                     <Layers size={15} aria-hidden="true" />
-                    <span>Architecture Deep Dive</span>
+                    <span>{project.repoUrl ? 'Project Details' : 'Architecture Deep Dive'}</span>
                   </button>
+
+                  {!project.liveUrl && project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mono"
+                      style={{
+                        fontSize: '0.78rem',
+                        color: 'var(--accent)',
+                        textDecoration: 'none',
+                        fontWeight: 600,
+                      }}
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
 
                   {project.liveUrl && (
                     <a
